@@ -1,0 +1,932 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>٢٨ مع مجود</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#EFE8DE">
+<style>
+:root{
+  --cream:#FBF7F2; --page:#EFE8DE; --white:#FFF;
+  --teal:#26403C; --teal-2:#4A5A57;
+  --warm:#A79D90; --warm-2:#B6ADA0; --line:#F2ECE4;
+  --coral:#E4705E; --coral-d:#D2614C; --coral-bg:#FCE7E2;
+  --sage:#E7E8DF; --sage-t:#5C6356; --film:#1C2A28;
+  --shadow:0 12px 26px -16px rgba(70,55,42,.34);
+  --ar:"SF Arabic","Segoe UI","Noto Naskh Arabic",Tahoma,Arial,sans-serif;
+  --num:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,Roboto,Arial,sans-serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{margin:0;background:radial-gradient(120% 80% at 50% 0%,#F7F2EA,var(--page) 60%,#E7DFD3);
+  font-family:var(--ar);display:grid;place-items:center;overflow:hidden}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* ══ DEVICE ══ */
+.iphone{position:relative;width:340px;height:734px;border-radius:60px;
+  background:linear-gradient(148deg,#EDE8E1,#C3BBB1 14%,#918A81 30%,#DED8D0 48%,#A49C92 66%,#CFC7BD 84%,#B4ACA2);
+  box-shadow:0 1px 2px rgba(255,255,255,.7) inset,0 3px 6px rgba(70,55,42,.26),
+             0 40px 70px -26px rgba(70,55,42,.44),0 84px 104px -58px rgba(70,55,42,.38)}
+.iphone::before{content:"";position:absolute;inset:7px;border-radius:54px;background:#08080A}
+.bt{position:absolute;border-radius:2px;background:linear-gradient(180deg,#CFC7BD,#8E867C)}
+.bt.s{left:-2px;top:124px;width:3px;height:28px}
+.bt.u{left:-3px;top:172px;width:4px;height:58px}
+.bt.d{left:-3px;top:242px;width:4px;height:58px}
+.bt.p{right:-3px;top:208px;width:4px;height:94px}
+.screen{position:absolute;inset:13px;border-radius:48px;overflow:hidden;background:var(--cream);
+  display:flex;flex-direction:column;z-index:2}
+.island{position:absolute;top:14px;left:50%;transform:translateX(-50%);width:100px;height:31px;
+  border-radius:17px;background:#08080A;z-index:40}
+.island::after{content:"";position:absolute;right:9px;top:50%;transform:translateY(-50%);
+  width:9px;height:9px;border-radius:50%;background:radial-gradient(circle at 34% 32%,#33454F,#06080A 72%)}
+.sbar{flex:none;display:flex;justify-content:space-between;align-items:center;padding:18px 28px 4px;
+  font-family:var(--num);font-size:12.5px;font-weight:600;color:var(--teal);direction:ltr;position:relative;z-index:30}
+.sbar.light{color:#fff}
+
+/* ══ VIEWS ══ */
+.views{position:relative;flex:1;overflow:hidden}
+.view{position:absolute;inset:0;display:flex;flex-direction:column;background:var(--cream);
+  visibility:hidden;pointer-events:none;transform:translateX(0);opacity:1;
+  transition:transform .38s cubic-bezier(.32,.72,.28,1),opacity .28s ease}
+.view.on{visibility:visible;pointer-events:auto;z-index:2}
+.view.push{transform:translateX(-100%);opacity:.4;z-index:5}
+.view.push.on{transform:translateX(0);opacity:1;box-shadow:14px 0 30px -18px rgba(70,55,42,.5)}
+.scroll{flex:1;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;
+  scrollbar-width:none;padding:2px 20px 26px;overscroll-behavior:contain}
+.scroll::-webkit-scrollbar{display:none}
+
+/* ══ HEAD ══ */
+.head{flex:none;padding:10px 20px 8px;display:flex;align-items:center;gap:13px}
+.head .who{flex:1;min-width:0}
+.head .who b{display:block;font-size:19px;color:var(--teal);font-weight:700}
+.head .who span{font-size:11.5px;color:var(--warm)}
+.head h1{font-size:25px;color:var(--teal);font-weight:700;margin:0}
+
+/* day ring */
+.dayring{width:52px;height:52px;border-radius:50%;flex:none;display:grid;place-items:center;position:relative;
+  background:conic-gradient(var(--coral) 0 43%,#E7E0D6 43% 100%)}
+.dayring::after{content:"";position:absolute;inset:4px;border-radius:50%;background:var(--cream)}
+.dayring .n{position:relative;z-index:2;text-align:center;line-height:1}
+.dayring .n b{font-family:var(--num);font-size:15px;color:var(--teal);font-weight:700}
+.dayring .n span{display:block;font-size:8px;color:var(--warm);margin-top:1px}
+
+.av{width:44px;height:44px;border-radius:50%;flex:none;position:relative;background:linear-gradient(150deg,#3A4F4B,#223834);
+  display:grid;place-items:center;color:#E8DFD2;font-size:17px;font-weight:700;background-size:cover;background-position:center;
+  box-shadow:0 6px 14px -8px rgba(40,60,55,.7)}
+.av.sm{width:26px;height:26px;font-size:11px}
+.av.ring::after{content:"";position:absolute;inset:-3px;border-radius:50%;border:1.5px solid var(--coral)}
+
+.navbar{flex:none;display:flex;align-items:center;gap:12px;padding:10px 18px 8px}
+.back{width:34px;height:34px;border-radius:50%;background:var(--white);display:grid;place-items:center;
+  color:var(--teal);font-size:17px;box-shadow:0 6px 14px -10px rgba(70,55,42,.5);border:0;cursor:pointer;
+  flex:none;font-family:var(--num);transition:transform .18s}
+.back:active{transform:scale(.9)}
+.navbar .ttl{font-size:16px;color:var(--teal);font-weight:700;flex:1;min-width:0}
+.navbar.onfilm{position:absolute;top:8px;right:0;left:0;z-index:6}
+.navbar.onfilm .back{background:rgba(255,255,255,.17);color:#fff;backdrop-filter:blur(8px)}
+.navbar.onfilm .ttl{color:#fff}
+
+.sect{display:flex;align-items:baseline;justify-content:space-between;margin-top:22px}
+.sect b{font-size:15px;color:var(--teal);font-weight:700}
+.sect span{font-size:11.5px;color:var(--coral-d)}
+
+/* ══ VIDEO ══ */
+.film{position:relative;overflow:hidden;background:linear-gradient(150deg,#2C403C,var(--film) 48%,#101B1A);
+  background-size:cover;background-position:center}
+.film::after{content:"";position:absolute;inset:0;
+  background:repeating-linear-gradient(118deg,transparent 0 28px,rgba(255,255,255,.028) 28px 56px)}
+/* real footage sits under the veil when the file exists */
+.film > video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+/* ambient drift so an empty surface never reads as a dead rectangle */
+.film.live-bg::before{
+  content:"";position:absolute;inset:-22%;z-index:0;
+  background:radial-gradient(42% 38% at 30% 32%,rgba(228,112,94,.22),transparent 70%),
+             radial-gradient(46% 40% at 72% 68%,rgba(120,170,160,.20),transparent 72%);
+  animation:drift 17s ease-in-out infinite alternate;
+}
+@keyframes drift{
+  0%{transform:translate3d(-3%,-2%,0) scale(1)}
+  50%{transform:translate3d(3%,2%,0) scale(1.09)}
+  100%{transform:translate3d(-2%,3%,0) scale(1.03)}
+}
+.film.ken{background-size:112%;animation:ken 22s ease-in-out infinite alternate}
+@keyframes ken{from{background-position:48% 46%;background-size:112%}
+               to{background-position:53% 54%;background-size:124%}}
+.veil{position:absolute;inset:0;background:linear-gradient(to top,rgba(8,14,13,.88) 0%,rgba(8,14,13,.15) 52%,transparent)}
+.play{width:52px;height:52px;border-radius:50%;background:rgba(255,255,255,.17);border:1px solid rgba(255,255,255,.32);
+  backdrop-filter:blur(8px);display:grid;place-items:center;color:#fff;font-size:15px;padding-right:3px;
+  transition:transform .25s,background .25s}
+.play.sm{width:34px;height:34px;font-size:11px}
+.play{animation:breathe 3.6s ease-in-out infinite}
+@keyframes breathe{0%,100%{box-shadow:0 0 0 0 rgba(255,255,255,.20)}
+                   70%{box-shadow:0 0 0 13px rgba(255,255,255,0)}}
+.tap{cursor:pointer;transition:transform .18s}
+.tap:active{transform:scale(.985)}
+.tap:active .play{transform:scale(.9);background:rgba(255,255,255,.28)}
+
+/* مجود كام hero */
+.cam{border-radius:26px;height:216px;margin-top:12px;display:grid;place-items:center;
+  box-shadow:0 18px 34px -20px rgba(30,45,42,.65)}
+.cam .badge{position:absolute;top:15px;right:16px;z-index:3;display:flex;align-items:center;gap:6px;
+  background:#E4705E;color:#fff;font-size:10.5px;font-weight:700;border-radius:999px;padding:6px 12px}
+.cam .badge .d{width:6px;height:6px;border-radius:50%;background:#fff;animation:blink 1.6s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
+.cam .meta{position:absolute;right:18px;left:18px;bottom:16px;z-index:3}
+.cam .meta b{display:block;color:#fff;font-size:16px;font-weight:700;line-height:1.5}
+.cam .meta .by{display:flex;align-items:center;gap:7px;margin-top:9px}
+.cam .meta .by span{font-size:11px;color:rgba(255,255,255,.72)}
+.cam .play{position:relative;z-index:3}
+
+.vthumb{width:96px;height:62px;border-radius:14px;flex:none;display:grid;place-items:center;position:relative}
+.vthumb .dur{position:absolute;bottom:5px;right:6px;z-index:3;font-family:var(--num);font-size:9.5px;color:#fff;
+  background:rgba(8,14,13,.7);border-radius:5px;padding:2px 5px}
+.vrow{display:flex;gap:13px;padding:13px 0;align-items:center}
+.vrow+.vrow{border-top:1px solid var(--line)}
+.vrow .txt{flex:1;min-width:0}
+.vrow .txt b{display:block;font-size:13.5px;color:var(--teal);font-weight:700;line-height:1.5}
+.vrow .txt span{font-size:11px;color:var(--warm);display:block;margin-top:4px}
+
+/* ══ CARDS ══ */
+.card{background:var(--white);border-radius:24px;padding:18px;box-shadow:var(--shadow);margin-top:14px}
+.card h5{font-size:16px;color:var(--teal);margin:4px 0 0;font-weight:700}
+.lbl{font-size:11.5px;color:var(--warm)}
+.btn{display:block;width:100%;margin-top:14px;border:0;cursor:pointer;background:var(--coral);color:#fff;
+  border-radius:15px;padding:14px;font-family:var(--ar);font-size:14px;font-weight:700;
+  box-shadow:0 10px 20px -12px rgba(212,97,76,.95);transition:transform .18s,filter .18s}
+.btn:active{transform:scale(.975);filter:brightness(.95)}
+.btn.ghost{background:transparent;border:1.5px solid #EDD5CE;color:var(--coral-d);box-shadow:none}
+.btn.quiet{background:var(--sage);color:var(--sage-t);box-shadow:none}
+
+/* the 28 workout card */
+.w28{border-radius:26px;margin-top:14px;padding:20px;position:relative;overflow:hidden;
+  background:linear-gradient(140deg,#2E4642,#182725);box-shadow:0 16px 30px -18px rgba(30,45,42,.85)}
+.w28::after{content:"";position:absolute;inset:0;
+  background:repeating-linear-gradient(118deg,transparent 0 26px,rgba(255,255,255,.045) 26px 52px)}
+.w28 .k{position:relative;z-index:2;font-size:10.5px;color:rgba(255,255,255,.66);font-weight:700}
+.w28 .big{position:relative;z-index:2;display:flex;align-items:baseline;gap:8px;margin-top:6px}
+.w28 .big b{font-family:var(--num);font-size:40px;color:#fff;font-weight:700;line-height:1}
+.w28 .big span{font-size:14px;color:rgba(255,255,255,.8)}
+.w28 h5{position:relative;z-index:2;color:#fff;font-size:16px;margin:10px 0 0}
+.w28 .meta{position:relative;z-index:2;font-size:11.5px;color:rgba(255,255,255,.6);margin-top:5px}
+.w28 .btn{position:relative;z-index:2}
+.quick{display:flex;align-items:center;gap:10px;margin-top:11px;padding:12px 14px;border-radius:15px;
+  background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.14);position:relative;z-index:2;cursor:pointer}
+.quick .t{flex:1;font-size:12px;color:rgba(255,255,255,.86)}
+.quick .g{font-family:var(--num);font-size:12px;color:var(--coral);font-weight:700}
+
+/* ══ MEALS — swap / drop / shop ══ */
+.meal{padding:14px 0;transition:opacity .35s ease}
+.meal+.meal{border-top:1px solid var(--line)}
+.meal.dropped{opacity:.34}
+.meal.dropped .nm{text-decoration:line-through}
+.meal .top{display:flex;align-items:flex-start;gap:12px}
+.mthumb{
+  width:66px;height:66px;border-radius:18px;flex:none;object-fit:cover;
+  background:#EDE6DD;box-shadow:0 8px 16px -12px rgba(70,55,42,.6);
+  transition:opacity .3s ease,transform .3s ease;
+}
+.mthumb.swapping{opacity:.25;transform:scale(.94)}
+.meal .top .b{flex:1;min-width:0}
+.meal .k{font-size:10.5px;color:var(--coral-d);font-weight:700}
+.meal .nm{display:block;font-size:14px;color:var(--teal);font-weight:700;margin-top:4px;line-height:1.5}
+.meal .cal{font-family:var(--num);font-size:11.5px;color:var(--warm);margin-top:4px;display:block}
+.mact{display:flex;gap:7px;margin-top:11px}
+.mact button{flex:1;border:0;cursor:pointer;font-family:var(--ar);font-size:11px;
+  background:var(--sage);color:var(--sage-t);border-radius:11px;padding:9px 4px;transition:all .2s}
+.mact button:active{transform:scale(.94)}
+.mact button.hit{background:var(--coral-bg);color:var(--coral-d);font-weight:700}
+
+/* shopping list */
+.aisle{font-size:11px;color:var(--warm);font-weight:700;margin-top:18px}
+.item{display:flex;align-items:center;gap:12px;padding:13px 0;cursor:pointer}
+.item+.item{border-top:1px solid var(--line)}
+.item .box{width:19px;height:19px;border-radius:6px;border:1.5px solid #DBD3C9;flex:none;
+  display:grid;place-items:center;font-size:11px;color:transparent;transition:all .22s}
+.item .t{flex:1;font-size:13.5px;color:var(--teal-2)}
+.item .q{font-family:var(--num);font-size:11.5px;color:var(--warm);direction:ltr}
+.item.got .box{background:var(--coral);border-color:var(--coral);color:#fff}
+.item.got .t{color:var(--warm);text-decoration:line-through}
+
+/* ══ EXERCISE LIST ══ */
+.ex{display:flex;align-items:center;gap:12px;padding:13px 0;cursor:pointer}
+.ex+.ex{border-top:1px solid var(--line)}
+.ex .n{width:24px;font-family:var(--num);font-size:12.5px;color:var(--warm)}
+.ex .t{flex:1;font-size:13.5px;color:var(--teal-2)}
+.ex .m{font-family:var(--num);font-size:11.5px;color:var(--warm);direction:ltr}
+.ex.done .t{color:var(--warm)}
+.ex.now{background:var(--coral-bg);border-radius:15px;padding:13px 14px;margin:0 -8px;border-top:0!important}
+.ex.now .t{color:var(--coral-d);font-weight:700}
+.ex.now .n,.ex.now .m{color:var(--coral-d)}
+
+/* his coaching note */
+.saying{background:var(--sage);border-radius:22px;padding:17px 18px;margin-top:14px}
+.saying .q{font-size:13.5px;color:var(--sage-t);line-height:1.9}
+.saying .who{display:flex;align-items:center;gap:8px;margin-top:12px}
+.saying .who span{font-size:11px;color:#79806F;font-weight:700}
+
+/* video stage */
+.stage{flex:none;position:relative;height:200px;display:grid;place-items:center}
+.stage .scrub{position:absolute;right:16px;left:16px;bottom:13px;z-index:4}
+.stage .scrub .bar{height:3px;border-radius:2px;background:rgba(255,255,255,.25);overflow:hidden}
+.stage .scrub .bar i{display:block;height:100%;width:34%;background:var(--coral);border-radius:2px}
+.stage .scrub .tm{display:flex;justify-content:space-between;font-family:var(--num);font-size:10px;
+  color:rgba(255,255,255,.7);margin-top:7px}
+.stage .now{position:absolute;top:14px;right:16px;z-index:4;display:flex;align-items:center;gap:7px}
+.stage .now span{font-size:11px;color:#fff;font-weight:700}
+
+/* actions */
+.acts{display:flex;gap:9px;margin-top:16px}
+.act{flex:1;border:0;cursor:pointer;font-family:var(--ar);background:var(--white);border-radius:16px;
+  padding:12px 4px;box-shadow:var(--shadow);font-size:10.5px;color:var(--teal-2);transition:all .2s}
+.act i{display:block;font-style:normal;font-size:16px;margin-bottom:5px;color:var(--teal)}
+.act:active{transform:scale(.94)}
+.act.did{background:var(--coral-bg);color:var(--coral-d)}
+.act.did i{color:var(--coral-d)}
+
+/* comments */
+.cmt{display:flex;gap:11px;padding:14px 0;align-items:flex-start}
+.cmt+.cmt{border-top:1px solid var(--line)}
+.cmt .b{flex:1;min-width:0}
+.cmt .b .n{font-size:11.5px;color:var(--warm);font-weight:700}
+.cmt .b .n em{font-style:normal;color:var(--coral-d);margin-inline-start:5px}
+.cmt .b p{margin:4px 0 0;font-size:13px;color:var(--teal-2);line-height:1.7}
+.cmt.him{background:var(--coral-bg);border-radius:16px;padding:14px;border-top:0!important;margin-top:6px}
+.cmt.him .b p{color:var(--coral-d)}
+.cbox{display:flex;gap:9px;align-items:center;margin-top:14px}
+.cbox .fld{flex:1;background:var(--white);border-radius:999px;padding:13px 17px;font-size:12.5px;
+  color:var(--warm-2);box-shadow:var(--shadow)}
+.snd{width:42px;height:42px;border-radius:50%;background:var(--coral);color:#fff;display:grid;
+  place-items:center;font-size:15px;flex:none;border:0;cursor:pointer}
+
+/* live */
+.livecard{border-radius:22px;margin-top:14px;padding:15px 16px;display:flex;align-items:center;gap:13px;
+  background:linear-gradient(135deg,#2E4642,#1A2A28);position:relative;overflow:hidden;cursor:pointer;
+  box-shadow:0 14px 28px -18px rgba(30,45,42,.8)}
+.livecard .pulse{width:42px;height:42px;border-radius:50%;flex:none;display:grid;place-items:center;
+  background:rgba(228,112,94,.2);border:1px solid rgba(228,112,94,.55);color:#fff;font-size:14px;position:relative}
+.livecard .pulse::after{content:"";position:absolute;inset:-1px;border-radius:50%;
+  border:1px solid rgba(228,112,94,.5);animation:ping 2.4s ease-out infinite}
+@keyframes ping{0%{transform:scale(1);opacity:.8}100%{transform:scale(1.7);opacity:0}}
+.livecard .txt{flex:1;min-width:0}
+.livecard .txt b{display:block;color:#fff;font-size:13.5px;font-weight:700}
+.livecard .txt span{font-size:11px;color:rgba(255,255,255,.62);display:block;margin-top:4px}
+.livecard .cd{font-family:var(--num);font-size:12.5px;color:var(--coral);font-weight:700;flex:none}
+
+.chat{position:absolute;right:14px;left:14px;bottom:76px;z-index:4;max-height:186px;overflow:hidden;
+  display:flex;flex-direction:column;justify-content:flex-end;gap:9px}
+.msg{display:flex;gap:8px;align-items:flex-start;animation:rise .5s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:none}}
+.msg .b{flex:1;min-width:0}
+.msg .b i{font-style:normal;font-size:11px;color:rgba(255,255,255,.55);font-weight:700}
+.msg .b p{margin:2px 0 0;font-size:12.5px;color:#fff;line-height:1.55}
+.msg.him .b i{color:var(--coral)}
+.ask{position:absolute;right:14px;left:14px;bottom:20px;z-index:5;display:flex;gap:9px;align-items:center}
+.ask .fld{flex:1;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.2);backdrop-filter:blur(10px);
+  border-radius:999px;padding:12px 17px;font-size:12.5px;color:rgba(255,255,255,.65)}
+.viewers{position:absolute;top:14px;left:16px;z-index:5;display:flex;align-items:center;gap:6px;
+  background:rgba(8,14,13,.55);backdrop-filter:blur(8px);border-radius:999px;padding:6px 11px}
+.viewers b{font-family:var(--num);font-size:11px;color:#fff}
+.viewers .d{width:6px;height:6px;border-radius:50%;background:#E4705E}
+
+/* progress */
+.strip{display:flex;gap:10px;margin-top:14px}
+.strip .s{flex:1;background:var(--white);border-radius:20px;padding:14px 8px;text-align:center;box-shadow:var(--shadow)}
+.strip .s b{display:block;font-family:var(--num);font-size:19px;color:var(--teal);font-weight:700}
+.strip .s span{font-size:10px;color:var(--warm);display:block;margin-top:4px}
+.chart svg{width:100%;height:100px;display:block}
+.photos{display:flex;gap:10px;margin-top:13px}
+.photos div{flex:1;aspect-ratio:3/4;border-radius:16px;display:grid;place-items:center;font-size:10.5px;
+  color:var(--warm-2);text-align:center}
+.photos .p1{background:linear-gradient(160deg,#DCD5CB,#C9C0B4)}
+.photos .p2{background:linear-gradient(160deg,#D3D8CF,#BFC7BB)}
+.photos .add{border:1.5px dashed #D9D1C6;font-size:20px;color:#CFC5B8}
+
+/* tiers */
+.tier{background:var(--white);border-radius:22px;padding:17px;margin-top:12px;border:2px solid transparent;
+  box-shadow:var(--shadow);cursor:pointer;transition:border-color .25s}
+.tier.on{border-color:var(--coral)}
+.tier .top{display:flex;justify-content:space-between;align-items:baseline}
+.tier .top b{font-size:15.5px;color:var(--teal);font-weight:700}
+.tier .pr{font-family:var(--num);font-size:16px;color:var(--teal);font-weight:700;direction:ltr}
+.tier .pr small{font-family:var(--ar);font-size:10.5px;color:var(--warm);font-weight:400}
+.tier ul{list-style:none;margin:11px 0 0;padding:0}
+.tier li{font-size:12.5px;color:var(--teal-2);padding:5px 0;line-height:1.6}
+.tier li::before{content:"✓";color:var(--coral);margin-inline-end:8px;font-size:11px}
+.save{font-size:9.5px;color:#fff;background:var(--coral);border-radius:6px;padding:3px 8px;margin-inline-start:8px}
+
+/* chips */
+.chips{flex:none;display:flex;gap:8px;overflow-x:auto;padding:10px 20px 4px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:0;cursor:pointer;font-family:var(--ar);background:var(--white);color:var(--warm);
+  border-radius:999px;padding:9px 16px;font-size:12.5px;box-shadow:0 6px 14px -12px rgba(70,55,42,.5);transition:all .22s}
+.chip.on{background:var(--teal);color:#fff}
+
+/* ══ TAB BAR ══ */
+.tabbar{flex:none;display:flex;justify-content:space-around;padding:11px 6px 26px;
+  border-top:1px solid rgba(0,0,0,.06);background:rgba(251,247,242,.96);backdrop-filter:blur(12px);z-index:10}
+.tabbar button{border:0;background:none;cursor:pointer;font-family:var(--ar);font-size:9.5px;
+  color:var(--warm-2);text-align:center;padding:2px 8px;transition:color .22s;position:relative}
+.tabbar button i{display:block;font-style:normal;font-size:17px;margin-bottom:3px;transition:transform .22s}
+.tabbar button.on{color:var(--coral)}
+.tabbar button.on i{transform:translateY(-1px)}
+.tabbar.hide{display:none}
+.pip{position:absolute;top:0;left:6px;min-width:16px;height:16px;border-radius:9px;background:var(--coral);
+  color:#fff;font-family:var(--num);font-size:9px;font-weight:700;display:none;place-items:center;padding:0 4px}
+.pip.show{display:grid}
+
+@media (max-height:790px){.iphone{transform:scale(.9)}}
+@media (max-height:720px){.iphone{transform:scale(.82)}}
+@media (max-height:650px){.iphone{transform:scale(.74)}}
+@media (max-width:460px){
+  body{background:var(--cream)}
+  .iphone{width:100vw;height:100svh;border-radius:0;background:none;box-shadow:none;transform:none!important}
+  .iphone::before,.bt,.island{display:none}
+  .screen{inset:0;border-radius:0}
+  .sbar{padding-top:max(14px,env(safe-area-inset-top))}
+  .tabbar{padding-bottom:max(20px,env(safe-area-inset-bottom))}
+}
+</style>
+</head>
+<body>
+
+<div class="iphone">
+  <span class="bt s"></span><span class="bt u"></span><span class="bt d"></span><span class="bt p"></span>
+  <div class="island"></div>
+
+  <div class="screen">
+    <div class="sbar" id="sbar"><span>9:41</span><span>●●●&nbsp;&nbsp;ᯤ&nbsp;&nbsp;▮</span></div>
+
+    <div class="views">
+
+      <!-- ════════ اليوم ════════ -->
+      <section class="view on" id="v-today">
+        <div class="head">
+          <div class="dayring"><div class="n"><b>12</b><span>من ٢٨</span></div></div>
+          <div class="who"><b>صباح الخير يا خالد</b><span>الجولة الثالثة · الثلاثاء</span></div>
+        </div>
+        <div class="scroll">
+
+          <div class="film cam tap live-bg ken" data-poster data-video="cam" onclick="push('v-cam')">
+            <div class="veil"></div>
+            <div class="badge"><span class="d"></span>مجود كام · اليوم</div>
+            <div class="play">▶</div>
+            <div class="meta">
+              <b>يوم ١٢ — لا تفكر، بس ابدأ</b>
+              <div class="by"><div class="av sm" data-av>م</div><span>صوّرها مجود قبل ساعة · ٢:٤٠</span></div>
+            </div>
+          </div>
+
+          <div class="w28">
+            <div class="k">تمرين اليوم مع مجود</div>
+            <div class="big"><b>28</b><span>دقيقة</span></div>
+            <h5>صدر وترايسبس</h5>
+            <div class="meta">٦ حركات · جولتين · بدون معدات ثقيلة</div>
+            <button class="btn" onclick="push('v-workout')">ابدأ مع مجود</button>
+            <div class="quick tap" onclick="push('v-workout')">
+              <span class="t">ما عندك وقت؟ خذ نسخة سريعة</span>
+              <span class="g">١٠ دقائق</span>
+            </div>
+          </div>
+
+          <div class="livecard tap" onclick="push('v-live')">
+            <div class="pulse">◉</div>
+            <div class="txt"><b>بث مباشر الليلة · اسأل مجود</b><span>يجاوب على أسئلتكم مباشرة</span></div>
+            <div class="cd">٩:٠٠ م</div>
+          </div>
+
+          <div class="sect"><b>أكل اليوم</b><span onclick="goTab(2)">الكل ›</span></div>
+          <div class="card" style="margin-top:8px">
+            <div class="meal"><div class="top"><img class="mthumb" src="assets/f_breakfast.jpg" alt=""><div class="b">
+              <div class="k">الفطور</div><b class="nm">شكشوكة بالبيض والطماطم</b>
+              <span class="cal">420 سعرة</span></div></div></div>
+            <div class="meal"><div class="top"><img class="mthumb" src="assets/f_lunch.jpg" alt=""><div class="b">
+              <div class="k">الغداء</div><b class="nm">صدور دجاج مع أرز وسلطة</b>
+              <span class="cal">650 سعرة</span></div></div></div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ════════ التمارين ════════ -->
+      <section class="view" id="v-train">
+        <div class="head"><h1>التمارين</h1></div>
+        <div class="chips">
+          <button class="chip on">الكل</button><button class="chip">٢٨ دقيقة</button>
+          <button class="chip">١٠ دقائق</button><button class="chip">إطالة</button><button class="chip">رمضان</button>
+        </div>
+        <div class="scroll">
+
+          <div class="w28" style="margin-top:8px">
+            <div class="k">تمرين اليوم</div>
+            <div class="big"><b>28</b><span>دقيقة</span></div>
+            <h5>صدر وترايسبس</h5>
+            <div class="meta">٦ حركات · مع شرح مجود لكل حركة</div>
+            <button class="btn" onclick="push('v-workout')">ابدأ الآن</button>
+          </div>
+
+          <div class="sect"><b>من مكتبة مجود</b></div>
+
+          <div class="vrow tap" onclick="push('v-workout')">
+            <div class="film vthumb" data-video="t1"><div class="play sm">▶</div><div class="dur">28:00</div></div>
+            <div class="txt"><b>ظهر وبايسبس</b><span>٦ حركات · متوسط</span></div>
+          </div>
+          <div class="vrow tap" onclick="push('v-workout')">
+            <div class="film vthumb" data-video="t2"><div class="play sm">▶</div><div class="dur">10:00</div></div>
+            <div class="txt"><b>سريع · كامل الجسم</b><span>٤ حركات · لما الوقت ضيق</span></div>
+          </div>
+          <div class="vrow tap" onclick="push('v-cam')">
+            <div class="film vthumb" data-video="workout"><div class="play sm">▶</div><div class="dur">8:20</div></div>
+            <div class="txt"><b>شرح السكوات من الصفر</b><span>شرح · مبتدئ</span></div>
+          </div>
+          <div class="vrow tap" onclick="push('v-workout')">
+            <div class="film vthumb" data-video="poster"><div class="play sm">▶</div><div class="dur">28:00</div></div>
+            <div class="txt"><b>أرجل</b><span>٧ حركات · متقدم</span></div>
+          </div>
+          <div class="vrow tap" onclick="push('v-cam')">
+            <div class="film vthumb" data-video="t3"><div class="play sm">▶</div><div class="dur">6:10</div></div>
+            <div class="txt"><b>تمارين رمضان بعد الفطور</b><span>شرح · موسمي</span></div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ════════ الأكل ════════ -->
+      <section class="view" id="v-food">
+        <div class="head">
+          <div class="who"><b>أكل اليوم</b><span>١٧٥٠ من ٢٤٠٠ سعرة</span></div>
+          <button class="back" onclick="push('v-shop')">☰</button>
+        </div>
+        <div class="scroll">
+
+          <div class="card" id="meals">
+
+            <div class="meal" data-alt="أوتميل بالموز والعسل|380 سعرة;بيض مسلوق وخبز أسمر|340 سعرة;فول بزيت الزيتون|400 سعرة">
+              <div class="top"><img class="mthumb" src="assets/f_breakfast.jpg" alt=""><div class="b">
+                <div class="k">الفطور</div><b class="nm">شكشوكة بالبيض والطماطم</b>
+                <span class="cal">420 سعرة</span></div></div>
+              <div class="mact">
+                <button onclick="swapMeal(this)">تبديل</button>
+                <button onclick="dropMeal(this)">حذف</button>
+                <button onclick="shopMeal(this)">أضف للقائمة</button>
+              </div>
+            </div>
+
+            <div class="meal" data-alt="مكسرات نية|220 سعرة;تفاح وزبدة فول سوداني|240 سعرة">
+              <div class="top"><img class="mthumb" src="assets/f_snack.jpg" alt=""><div class="b">
+                <div class="k">سناك</div><b class="nm">لبن يوناني وتمر</b>
+                <span class="cal">200 سعرة</span></div></div>
+              <div class="mact">
+                <button onclick="swapMeal(this)">تبديل</button>
+                <button onclick="dropMeal(this)">حذف</button>
+                <button onclick="shopMeal(this)">أضف للقائمة</button>
+              </div>
+            </div>
+
+            <div class="meal" data-alt="مندي دجاج صحي|680 سعرة;سمك مشوي مع برغل|590 سعرة">
+              <div class="top"><img class="mthumb" src="assets/f_lunch.jpg" alt=""><div class="b">
+                <div class="k">الغداء</div><b class="nm">صدور دجاج مع أرز وسلطة</b>
+                <span class="cal">650 سعرة</span></div></div>
+              <div class="mact">
+                <button onclick="swapMeal(this)">تبديل</button>
+                <button onclick="dropMeal(this)">حذف</button>
+                <button onclick="shopMeal(this)">أضف للقائمة</button>
+              </div>
+            </div>
+
+            <div class="meal" data-alt="شوربة عدس وسلطة|420 سعرة;عجة خضار|390 سعرة">
+              <div class="top"><img class="mthumb" src="assets/f_dinner.jpg" alt=""><div class="b">
+                <div class="k">العشاء</div><b class="nm">هامور مشوي مع خضار</b>
+                <span class="cal">480 سعرة</span></div></div>
+              <div class="mact">
+                <button onclick="swapMeal(this)">تبديل</button>
+                <button onclick="dropMeal(this)">حذف</button>
+                <button onclick="shopMeal(this)">أضف للقائمة</button>
+              </div>
+            </div>
+
+          </div>
+
+          <div class="saying">
+            <div class="q">«ما أطلب منك رجيم قاسي. غيّر طريقة الطبخ بس — شوي بدل قلي، وخفّف الزيت.»</div>
+            <div class="who"><div class="av sm" data-av>م</div><span>مجود</span></div>
+          </div>
+
+          <button class="btn quiet" onclick="push('v-shop')">قائمة التسوق للأسبوع</button>
+
+        </div>
+      </section>
+
+      <!-- ════════ تقدمي ════════ -->
+      <section class="view" id="v-prog">
+        <div class="head"><h1>تقدمي</h1></div>
+        <div class="scroll">
+
+          <div class="strip">
+            <div class="s"><b>12</b><span>يوم من ٢٨</span></div>
+            <div class="s"><b>82.4</b><span>كجم</span></div>
+            <div class="s"><b>10</b><span>تمرين</span></div>
+          </div>
+
+          <div class="card">
+            <h5 style="font-size:15px">الوزن · الجولة الحالية</h5>
+            <div class="chart">
+              <svg viewBox="0 0 280 100" preserveAspectRatio="none">
+                <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#E4705E" stop-opacity=".28"/>
+                  <stop offset="100%" stop-color="#E4705E" stop-opacity="0"/></linearGradient></defs>
+                <path d="M0,18 L47,26 L94,22 L140,40 L187,52 L233,64 L280,78 L280,100 L0,100 Z" fill="url(#g)"/>
+                <path d="M0,18 L47,26 L94,22 L140,40 L187,52 L233,64 L280,78" fill="none"
+                      stroke="#E4705E" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="280" cy="78" r="4.5" fill="#E4705E" stroke="#fff" stroke-width="2.5"/>
+              </svg>
+            </div>
+            <div class="lbl" style="text-align:center;margin-top:6px">▼ ١.٦ كجم من بداية الجولة</div>
+          </div>
+
+          <div class="card">
+            <h5 style="font-size:15px">صور التقدم</h5>
+            <div class="photos"><div class="p1">يوم ١</div><div class="p2">يوم ١٢</div><div class="add">+</div></div>
+          </div>
+
+          <div class="card">
+            <h5 style="font-size:15px">آخر التمارين</h5>
+            <div class="ex"><span class="n">١١</span><span class="t">أرجل</span><span class="m">أمس · 28م</span></div>
+            <div class="ex"><span class="n">١٠</span><span class="t">ظهر وبايسبس</span><span class="m">السبت · 28م</span></div>
+            <div class="ex"><span class="n">٩</span><span class="t">سريع · كامل الجسم</span><span class="m">الخميس · 10م</span></div>
+          </div>
+
+          <button class="btn quiet" onclick="push('v-pay')">اشتراكك · متجدد ١ صفر</button>
+
+        </div>
+      </section>
+
+      <!-- ════════ WORKOUT (pushed) ════════ -->
+      <section class="view push" id="v-workout">
+        <div class="film stage live-bg ken" data-poster data-video="workout">
+          <div class="veil"></div><div class="play">▶</div>
+          <div class="now"><div class="av sm" data-av>م</div><span>مجود يشرح</span></div>
+          <div class="scrub"><div class="bar"><i></i></div>
+            <div class="tm"><span>9:12</span><span>28:00</span></div></div>
+        </div>
+        <div class="navbar onfilm"><button class="back" onclick="pop()">›</button>
+          <div class="ttl">صدر وترايسبس · ٢٨ دقيقة</div></div>
+        <div class="scroll">
+          <div class="lbl" style="margin-top:14px">الحركة ٢ من ٦</div>
+          <h5 style="font-size:20px;color:var(--teal);margin:4px 0 0;font-weight:700">ضغط صدر بالدمبل</h5>
+
+          <div class="saying">
+            <div class="q">«ثلاث ثواني نزول، ثانية رفع. لا تقفل الكوع فوق. إذا حسيت بكتفك، قرّب قبضتك شوي.»</div>
+            <div class="who"><div class="av sm" data-av>م</div><span>تعليمات مجود لهذي الحركة</span></div>
+          </div>
+
+          <div class="acts">
+            <button class="act" onclick="act(this,'متصل')"><i>⊡</i>شغّل على التلفاز</button>
+            <button class="act" onclick="act(this,'تم التحميل')"><i>⤓</i>تحميل التمرين</button>
+          </div>
+
+          <div class="card">
+            <h5 style="font-size:14.5px">حركات اليوم</h5>
+            <div class="ex done" onclick="pick(this)"><span class="n">١</span><span class="t">إحماء</span><span class="m">3:00</span></div>
+            <div class="ex now" onclick="pick(this)"><span class="n">٢</span><span class="t">ضغط صدر بالدمبل</span><span class="m">5:00</span></div>
+            <div class="ex" onclick="pick(this)"><span class="n">٣</span><span class="t">تجميع صدر</span><span class="m">4:30</span></div>
+            <div class="ex" onclick="pick(this)"><span class="n">٤</span><span class="t">ضغط مائل</span><span class="m">5:00</span></div>
+            <div class="ex" onclick="pick(this)"><span class="n">٥</span><span class="t">ترايسبس</span><span class="m">5:30</span></div>
+            <div class="ex" onclick="pick(this)"><span class="n">٦</span><span class="t">إطالة</span><span class="m">5:00</span></div>
+          </div>
+
+          <button class="btn" onclick="pop()">خلّصت تمرين اليوم ✓</button>
+        </div>
+      </section>
+
+      <!-- ════════ مجود كام (pushed) ════════ -->
+      <section class="view push" id="v-cam">
+        <div class="film stage live-bg ken" data-poster data-video="cam">
+          <div class="veil"></div><div class="play">▶</div>
+          <div class="now"><div class="av sm" data-av>م</div><span>مجود</span></div>
+          <div class="scrub"><div class="bar"><i></i></div>
+            <div class="tm"><span>0:54</span><span>2:40</span></div></div>
+        </div>
+        <div class="navbar onfilm"><button class="back" onclick="pop()">›</button></div>
+        <div class="scroll">
+          <h5 style="font-size:18px;color:var(--teal);margin:14px 0 0;font-weight:700;line-height:1.5">
+            يوم ١٢ — لا تفكر، بس ابدأ</h5>
+          <div class="lbl" style="margin-top:8px">مجود كام · اليوم · ١٢ ألف مشاهدة</div>
+
+          <div class="saying">
+            <div class="q">«اليوم الثاني عشر هو أصعب يوم. الحماس راح والنتيجة ما بانت بعد.
+              هذا بالضبط اليوم اللي يفرق بين اللي يكمل واللي يوقف. لا تفكر واجد — بس افتح التمرين.»</div>
+            <div class="who"><div class="av sm" data-av>م</div><span>مجود</span></div>
+          </div>
+
+          <div class="acts">
+            <button class="act" onclick="act(this,'تم التحميل')"><i>⤓</i>تحميل</button>
+            <button class="act" onclick="act(this,'متصل')"><i>⊡</i>التلفاز</button>
+            <button class="act" onclick="act(this,'محفوظ')"><i>◎</i>حفظ</button>
+            <button class="act" onclick="act(this,'تم')"><i>↗</i>مشاركة</button>
+          </div>
+
+          <div class="sect"><b>التعليقات</b><span>٤٧</span></div>
+          <div class="cmt"><div class="av sm">ع</div><div class="b">
+            <div class="n">عبدالله</div><p>والله صدقت، اليوم كنت بوقف بس شفت الفيديو 💪</p></div></div>
+          <div class="cmt him"><div class="av sm" data-av>م</div><div class="b">
+            <div class="n">مجود <em>· صاحب التطبيق</em></div><p>لا توقف. باقي ١٦ يوم بس.</p></div></div>
+          <div class="cmt"><div class="av sm">ف</div><div class="b">
+            <div class="n">فهد</div><p>كتفي يوجعني في الضغط، وش الحل؟</p></div></div>
+
+          <div class="cbox"><div class="fld">اكتب تعليقك…</div><button class="snd">↑</button></div>
+        </div>
+      </section>
+
+      <!-- ════════ قائمة التسوق (pushed) ════════ -->
+      <section class="view push" id="v-shop">
+        <div class="navbar"><button class="back" onclick="pop()">›</button>
+          <div class="ttl">قائمة التسوق · هذا الأسبوع</div></div>
+        <div class="scroll">
+          <div class="lbl">مبنية على أكلك بعد التبديل والحذف</div>
+
+          <div class="aisle">بروتين</div>
+          <div class="card" style="margin-top:6px">
+            <div class="item" onclick="got(this)"><span class="box">✓</span><span class="t">صدور دجاج</span><span class="q">1 كجم</span></div>
+            <div class="item" onclick="got(this)"><span class="box">✓</span><span class="t">هامور طازج</span><span class="q">600 جم</span></div>
+            <div class="item" onclick="got(this)"><span class="box">✓</span><span class="t">بيض</span><span class="q">30 حبة</span></div>
+            <div class="item" onclick="got(this)"><span class="box">✓</span><span class="t">لبن يوناني</span><span class="q">4 علب</span></div>
+          </div>
+
+          <div class="aisle">خضار وفواكه</div>
+          <div class="card" style="margin-top:6px">
+            <div class="item" onclick="got(this)"><span class="box">✓</span><span class="t">طماطم</span><span class="q">1 كجم</span></div>
+            <div class="item" onclick="got(this)"><span class="box">✓</span><span class="t">خضار مشكلة</span><span class="q">800 جم</span></div>
+            <div class="item" onclick="got(this)"><span class="box">✓</span><span class="t">ليمون</span><span class="q">6 حبات</span></div>
+          </div>
+
+          <div class="aisle">أساسيات</div>
+          <div class="card" style="margin-top:6px">
+            <div class="item" onclick="got(this)"><span class="box">✓</span><span class="t">أرز بسمتي</span><span class="q">2 كجم</span></div>
+            <div class="item" onclick="got(this)"><span class="box">✓</span><span class="t">تمر</span><span class="q">500 جم</span></div>
+            <div class="item" onclick="got(this)"><span class="box">✓</span><span class="t">زيت زيتون</span><span class="q">1 لتر</span></div>
+          </div>
+
+          <button class="btn ghost">أرسل القائمة واتساب</button>
+        </div>
+      </section>
+
+      <!-- ════════ LIVE (pushed) ════════ -->
+      <section class="view push" id="v-live">
+        <div class="film live-bg ken" data-poster data-video="live" style="position:absolute;inset:0"><div class="veil"></div></div>
+        <div class="navbar onfilm"><button class="back" onclick="pop()">›</button><div class="ttl">بث مباشر</div></div>
+        <div class="viewers"><span class="d"></span><b>1,284</b></div>
+        <div class="chat" id="chat">
+          <div class="msg"><div class="av sm">ع</div><div class="b"><i>عبدالله</i><p>مساك الله بالخير يا مجود 🙌</p></div></div>
+          <div class="msg"><div class="av sm">ن</div><div class="b"><i>نورة</i><p>كم مرة بالأسبوع للمبتدئ؟</p></div></div>
+          <div class="msg him"><div class="av sm" data-av>م</div><div class="b"><i>مجود</i><p>ثلاث مرات كافية أول شهر. الراحة جزء من التمرين.</p></div></div>
+        </div>
+        <div class="ask"><div class="fld">اكتب سؤالك لمجود…</div><button class="snd" onclick="sendMsg()">↑</button></div>
+      </section>
+
+      <!-- ════════ PAYWALL (pushed) ════════ -->
+      <section class="view push" id="v-pay">
+        <div class="film stage live-bg ken" data-poster data-video="cam" style="height:170px"><div class="veil"></div>
+          <div class="av ring" data-av style="width:64px;height:64px;font-size:24px;position:relative;z-index:3">م</div></div>
+        <div class="navbar onfilm"><button class="back" onclick="pop()">›</button></div>
+        <div class="scroll">
+          <h5 style="font-size:20px;color:var(--teal);margin:14px 0 0;font-weight:700">٢٨ يوم مع مجود</h5>
+          <div class="lbl" style="margin-top:7px;line-height:1.8">
+            تمرين ٢٨ دقيقة كل يوم، أكل مرتب لك، وفيديو منه كل صباح.</div>
+
+          <div class="tier on" onclick="pickTier(this)">
+            <div class="top"><b>سنوي <span class="save">وفّر ٤٥٪</span></b><div class="pr">QAR 399<small> / سنة</small></div></div>
+            <ul><li>تمرين ٢٨ دقيقة كل يوم</li><li>مجود كام يوميًا</li>
+              <li>أكل اليوم وقائمة التسوق</li><li>البث المباشر والأسئلة معه</li>
+              <li>تحميل للمشاهدة بدون إنترنت</li></ul>
+          </div>
+          <div class="tier" onclick="pickTier(this)">
+            <div class="top"><b>شهري</b><div class="pr">QAR 59<small> / شهر</small></div></div>
+            <ul><li>تمرين ٢٨ دقيقة كل يوم</li><li>مجود كام يوميًا</li><li>أكل اليوم وقائمة التسوق</li></ul>
+          </div>
+
+          <button class="btn" onclick="pop()">جرّب ٧ أيام مجانًا</button>
+          <div class="lbl" style="text-align:center;margin-top:12px">تقدر تلغي في أي وقت قبل نهاية التجربة</div>
+        </div>
+      </section>
+
+    </div>
+
+    <nav class="tabbar" id="tabbar">
+      <button class="on" onclick="tab('v-today',this)"><i>◉</i>اليوم</button>
+      <button onclick="tab('v-train',this)"><i>▷</i>التمارين</button>
+      <button onclick="tab('v-food',this)"><i>◑</i>الأكل<span class="pip" id="pip">0</span></button>
+      <button onclick="tab('v-prog',this)"><i>◔</i>تقدمي</button>
+    </nav>
+  </div>
+</div>
+
+<script>
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const tabbar = $('#tabbar'), sbar = $('#sbar');
+let stack = ['v-today'];
+const DARK = ['v-workout','v-cam','v-live','v-pay'];
+
+function show(id){
+  $$('.view').forEach(v => v.classList.toggle('on', v.id === id));
+  sbar.classList.toggle('light', DARK.includes(id));
+  id === 'v-live' ? startLive() : stopLive();
+}
+function tab(id, btn){
+  stack = [id]; show(id); tabbar.classList.remove('hide');
+  $$('.tabbar button').forEach(b => b.classList.toggle('on', b === btn));
+}
+function goTab(i){ const b = $$('.tabbar button')[i]; tab(b.getAttribute('onclick').match(/'([^']+)'/)[1], b); }
+function push(id){
+  stack.push(id); show(id); tabbar.classList.add('hide');
+  const sc = document.querySelector('#' + id + ' .scroll'); if (sc) sc.scrollTop = 0;
+}
+function pop(){
+  if (stack.length < 2) return;
+  stack.pop(); show(stack[stack.length - 1]); tabbar.classList.remove('hide');
+}
+
+$$('.chip').forEach(c => c.onclick = () => {
+  $$('.chip').forEach(x => x.classList.remove('on')); c.classList.add('on');
+});
+
+/* ── swap / drop / shop — the 28 formula ── */
+function swapMeal(btn){
+  const meal = btn.closest('.meal');
+  const alts = (meal.dataset.alt || '').split(';').filter(Boolean);
+  if (!alts.length) return;
+  const i = (+(meal.dataset.i || 0)) % alts.length;
+  const [name, cal] = alts[i].split('|');
+  // keep the one we're replacing so the list can cycle back to it
+  const cur = meal.querySelector('.nm').textContent + '|' + meal.querySelector('.cal').textContent;
+  alts[i] = cur;
+  meal.dataset.alt = alts.join(';');
+  meal.dataset.i = i + 1;
+  meal.querySelector('.nm').textContent = name;
+  meal.querySelector('.cal').textContent = cal;
+  meal.classList.remove('dropped');
+
+  // the photo moves with the meal
+  const th = meal.querySelector('.mthumb');
+  if (th){
+    const pool = ['f_breakfast','f_lunch','f_dinner','f_snack'];
+    const now  = (th.getAttribute('src').match(/f_[a-z]+/) || [''])[0];
+    const next = pool[(pool.indexOf(now) + 1 + i) % pool.length];
+    th.classList.add('swapping');
+    setTimeout(() => {
+      th.src = 'assets/' + next + '.jpg';
+      th.classList.remove('swapping');
+    }, 190);
+  }
+  flash(btn, 'تم');
+}
+function dropMeal(btn){
+  const meal = btn.closest('.meal');
+  const off = meal.classList.toggle('dropped');
+  btn.textContent = off ? 'رجّع' : 'حذف';
+  btn.classList.toggle('hit', off);
+}
+let cart = 0;
+function shopMeal(btn){
+  cart++;
+  const pip = $('#pip');
+  pip.textContent = cart; pip.classList.add('show');
+  flash(btn, 'أضيف ✓');
+}
+function flash(btn, txt){
+  const was = btn.textContent;
+  btn.classList.add('hit'); btn.textContent = txt;
+  setTimeout(() => { btn.classList.remove('hit'); btn.textContent = was; }, 1100);
+}
+
+/* shopping list ticking */
+function got(el){ el.classList.toggle('got'); }
+
+/* exercise picker */
+function pick(el){
+  el.closest('.card').querySelectorAll('.ex').forEach(x => x.classList.remove('now'));
+  el.classList.add('now');
+}
+
+/* download / cast / save / share */
+function act(btn, done){
+  const label = btn.lastChild, was = label.nodeValue;
+  btn.classList.add('did'); label.nodeValue = done;
+  setTimeout(() => { btn.classList.remove('did'); label.nodeValue = was; }, 1600);
+}
+
+function pickTier(el){ $$('.tier').forEach(t => t.classList.remove('on')); el.classList.add('on'); }
+
+/* live room */
+const REPLIES = [
+  ['خالد','كم بروتين باليوم لوزن ٨٢؟'],
+  ['مجود','قرّبها من ١٦٠ جرام. وزّعها على أربع وجبات.'],
+  ['سارة','ينفع أتمرن بعد العشاء؟'],
+  ['مجود','ينفع، بس خلّ بينك وبين النوم ساعتين.']
+];
+let mi = 0;
+function sendMsg(){
+  const chat = $('#chat'), [who, text] = REPLIES[mi++ % REPLIES.length], him = who === 'مجود';
+  const el = document.createElement('div');
+  el.className = 'msg' + (him ? ' him' : '');
+  el.innerHTML = `<div class="av sm"${him ? ' data-av' : ''}>${him ? 'م' : who[0]}</div>` +
+                 `<div class="b"><i>${who}</i><p>${text}</p></div>`;
+  chat.appendChild(el);
+  if (him) paintAvatars(el);
+  while (chat.children.length > 5) chat.removeChild(chat.firstChild);
+}
+
+/* ══ HIS MEDIA ══
+   assets/majood.jpg   → every avatar
+   assets/<name>.mp4   → real footage on that surface (best)
+   assets/<name>.jpg   → that surface's own still (fallback)
+   assets/poster.jpg   → shared still for anything without its own
+   nothing             → animated gradient, so it never looks broken            */
+let AVATAR = null;
+function paintAvatars(root){
+  if (!AVATAR) return;
+  (root || document).querySelectorAll('[data-av]').forEach(a => {
+    a.style.backgroundImage = `url('${AVATAR}')`; a.textContent = '';
+  });
+}
+const SCRIM = 'linear-gradient(150deg,rgba(28,42,40,.22),rgba(16,27,26,.58))';
+
+(function media(){
+  const probe = (src, ok, fail) => {
+    const i = new Image();
+    i.onload = () => ok(src);
+    i.onerror = () => fail && fail();
+    i.src = src;
+  };
+
+  probe('assets/majood.jpg', src => { AVATAR = src; paintAvatars(); });
+
+  const still = (el, src) => {
+    el.style.backgroundImage = `${SCRIM}, url('${src}')`;
+    el.classList.remove('live-bg');           // real photo replaces the drifting glow
+  };
+
+  // surfaces with their own named media
+  $$('[data-video]').forEach(el => {
+    const name = el.dataset.video;
+    const v = document.createElement('video');
+    v.muted = true; v.loop = true; v.autoplay = true; v.playsInline = true;
+    v.setAttribute('muted',''); v.setAttribute('playsinline','');
+    v.addEventListener('loadeddata', () => {
+      el.classList.remove('live-bg','ken');   // video beats every still
+      v.play().catch(() => {});
+    });
+    v.addEventListener('error', () => {
+      v.remove();
+      probe(`assets/${name}.jpg`, s => still(el, s),
+            () => probe('assets/poster.jpg', s => still(el, s)));
+    });
+    v.src = `assets/${name}.mp4`;
+    el.insertBefore(v, el.firstChild);
+  });
+
+  // surfaces that only ever use the shared still
+  $$('[data-poster]:not([data-video])').forEach(el =>
+    probe('assets/poster.jpg', s => still(el, s)));
+})();
+
+/* ══ MAKE THE LIVE ROOM FEEL LIVE ══ */
+let liveT = [];
+function startLive(){
+  stopLive();
+  const vb = document.querySelector('.viewers b');
+  let n = 1284;
+  liveT.push(setInterval(() => {
+    n += Math.floor(Math.random() * 17) - 6;
+    vb.textContent = n.toLocaleString('en-US');
+  }, 2800));
+  liveT.push(setInterval(sendMsg, 5400));
+}
+function stopLive(){ liveT.forEach(clearInterval); liveT = []; }
+
+/* ══ DAY RING FILLS ON OPEN ══ */
+(function ring(){
+  const r = document.querySelector('.dayring');
+  if (!r) return;
+  const target = 43; let p = 0;
+  const paint = v => r.style.background =
+    `conic-gradient(var(--coral) 0 ${v}%,#E7E0D6 ${v}% 100%)`;
+  paint(0);
+  const step = () => {
+    p += (target - p) * .09;
+    paint(p);
+    if (target - p > .4) requestAnimationFrame(step); else paint(target);
+  };
+  setTimeout(() => requestAnimationFrame(step), 420);
+})();
+
+/* real clock */
+(function(){
+  const el = sbar.querySelector('span');
+  const t = () => { const d = new Date();
+    el.textContent = d.getHours() + ':' + String(d.getMinutes()).padStart(2,'0'); };
+  t(); setInterval(t, 20000);
+})();
+</script>
+</body>
+</html>
